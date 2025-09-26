@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metode Pembayaran DAPZZ STORE RGN PALEMBANG</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background-image: linear-gradient(to bottom right, #1a1a1a, #0a0a0a);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            background-color: #1a1a1a;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .header p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .payment-methods {
+            padding: 20px;
+        }
+
+        .payment-card {
+            background-color: #222;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid #444;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .payment-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .payment-card:hover::before {
+            opacity: 1;
+        }
+
+        .payment-card.dana {
+            border-left-color: #00a3ff;
+        }
+
+        .payment-card.gopay {
+            border-left-color: #00aa13;
+        }
+
+        .payment-card.qris {
+            border-left-color: #ff6b00;
+        }
+
+        .payment-title {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .payment-title h2 {
+            font-size: 1.3rem;
+            margin-left: 10px;
+            color: #f0f0f0;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            overflow: hidden;
+            background-color: #333;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .payment-info {
+            margin-bottom: 15px;
+        }
+
+        .payment-info p {
+            margin: 8px 0;
+            font-size: 1rem;
+            color: #ddd;
+        }
+
+        .number {
+            font-size: 1.2rem !important;
+            font-weight: bold;
+            letter-spacing: 1px;
+            background-color: #333;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin-top: 10px;
+            color: #fff;
+            border: 1px solid #444;
+        }
+
+        .copy-btn {
+            background: linear-gradient(to right, #333, #444);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            margin-top: 10px;
+            width: 100%;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .copy-btn:hover {
+            background: linear-gradient(to right, #444, #555);
+            transform: translateY(-2px);
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+
+        .qris-image {
+            width: 100%;
+            max-width: 250px;
+            margin: 15px auto;
+            display: block;
+            border-radius: 10px;
+            border: 1px solid #444;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 0.8rem;
+            border-top: 1px solid #333;
+            background-color: #1a1a1a;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #333;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 5px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.5rem;
+            }
+            
+            .payment-card {
+                padding: 15px;
+            }
+            
+            .icon {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>METODE PEMBAYARAN</h1>
+            <p>Pilih salah satu metode pembayaran di bawah ini</p>
+        </div>
+        
+        <div class="payment-methods">
+            <!-- DANA -->
+            <div class="payment-card dana">
+                <div class="payment-title">
+                    <div class="icon">
+                        <img src="https://files.catbox.moe/j553xy.jpeg" alt="DANA">
+                    </div>
+                    <h2>DANA</h2>
+                </div>
+                <div class="payment-info">
+                    <p>Nomor:</p>
+                    <div class="number">083188184089</div>
+                    <p>Atas Nama: <strong>ANGELINA AZIZAH</strong></p>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('083188184089', 'DANA')">Salin Nomor DANA</button>
+            </div>
+            
+            <!-- GOPAY -->
+            <div class="payment-card gopay">
+                <div class="payment-title">
+                    <div class="icon">
+                        <img src="https://files.catbox.moe/5zab6m.jpeg" alt="GOPAY">
+                    </div>
+                    <h2>GOPAY</h2>
+                </div>
+                <div class="payment-info">
+                    <p>Nomor:</p>
+                    <div class="number">085820541365</div>
+                    <p>Atas Nama: <strong>M. RASYID</strong></p>
+                </div>
+                <button class="copy-btn" onclick="copyToClipboard('085820541365', 'GOPAY')">Salin Nomor GOPAY</button>
+            </div>
+            
+            <!-- QRIS -->
+            <div class="payment-card qris">
+                <div class="payment-title">
+                    <div class="icon">
+                        <img src="https://files.catbox.moe/l2cox0.jpeg" alt="QRIS">
+                    </div>
+                    <h2>QRIS</h2>
+                </div>
+                <div class="payment-info">
+                    <p>Scan QR Code berikut untuk pembayaran:</p>
+                    <img src="https://img1.pixhost.to/images/8398/637018735_lexzypedia.jpg" alt="QR Code Pembayaran" class="qris-image">
+                    <p>Dapat digunakan untuk berbagai aplikasi pembayaran</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>Pastikan untuk memeriksa kembali detail pembayaran sebelum melanjutkan</p>
+        </div>
+    </div>
+
+    <div class="notification" id="notification">Nomor berhasil disalin!</div>
+
+    <script>
+        function copyToClipboard(text, provider) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textarea);
+            
+            showNotification(`Nomor ${provider} berhasil disalin: ${text}`);
+        }
+        
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
